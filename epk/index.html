@@ -92,10 +92,10 @@
 
   .card.no-border{ border:none; }
 
-  .rot-l{ transform:rotate(-1.4deg); }
-  .rot-r{ transform:rotate(1.6deg); }
-  .rot-ls{ transform:rotate(-0.7deg); }
-  .rot-rs{ transform:rotate(0.9deg); }
+  .rot-l{ transform:rotate(none); }
+  .rot-r{ transform:rotate(none); }
+  .rot-ls{ transform:rotate(none); }
+  .rot-rs{ transform:rotate(none); }
 
   /* ---------- hero ---------- */
   .hero{
@@ -189,7 +189,7 @@
     font-size:13px;
     text-decoration:none;
     border:1px solid var(--ink);
-    border-radius:999px;
+    border-radius:0px;
     padding:7px 14px;
     color:var(--ink);
     transition:opacity 0.15s ease, transform 0.15s ease;
@@ -276,14 +276,25 @@
   }
 
   /* ---------- live ---------- */
+.video-showcase{
+    display:grid;
+    grid-template-columns:1fr 3.16fr 1fr;
+    gap:10px;
+    align-items:start;
+  }
+
   .video-container{
     position:relative;
     width:100%;
-    padding-bottom:56.25%;
+    padding-bottom:56.25%; /* 16:9 horizontal */
     height:0;
     margin-bottom:8px;
     border:1px solid var(--ink);
     background:#000;
+  }
+
+  .video-container.vertical{
+    padding-bottom:177.78%; /* 9:16 vertical */
   }
 
   .video-container iframe{
@@ -293,12 +304,6 @@
     width:100%;
     height:100%;
     border:0;
-  }
-
-  .video-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
   }
 
   .caption{
@@ -432,9 +437,17 @@
       gap: 8px; 
     }
 
-    .video-grid,
     .connect-grid{
       grid-template-columns:1fr;
+    }
+
+    .video-showcase{
+      grid-template-columns:1fr 1fr;
+    }
+
+    .video-showcase .main-video{
+      grid-column:1 / -1; /* Spans full width on top */
+      order:-1;           /* Moves horizontal video above the two Shorts on mobile */
     }
 
     .padlet-embed-container {
@@ -449,10 +462,6 @@
     <header class="hero">
     <div class="logo-container">
       <img src="name-logo.png" alt="kat sophia logo header">
-    </div>
-    <div class="genre-tags">
-      <span>los angeles</span>
-      <span>singer-songwriter, indie pop, bedroom pop</span>
     </div>
   </header>
 
@@ -484,9 +493,6 @@
       <a href="https://music.apple.com/us/artist/kat-sophia/1672959916" class="btn-apple">apple music</a>
       <a href="https://music.youtube.com/channel/UCFmQn3PTef-qjOXntqI4piw?si=K8f-_7SXLTVRI3Y_" class="btn-ytmusic">youtube music</a>
       <a href="https://amazon.com/music/player/artists/B0BW9KNVFN/kat-sophia?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&ref=dm_sh_510hk5RaX0dmTKsTWuyPXI67j" class="btn-amazon">amazon music</a>
-      <a href="https://tidal.com/artist/37503659" class="btn-tidal">tidal</a>
-      <a href="https://www.deezer.com/en/artist/202472827" class="btn-deezer">deezer</a>
-      <a href="https://www.pandora.com/artist/kat-sophia/ARdqq9Zwhd2tb5w" class="btn-pandora">pandora</a>
       <a href="https://music.apple.com/us/artist/kat-sophia/1672959916" class="btn-itunes">itunes</a>
       <a href="https://katsophia.bandcamp.com/" class="btn-bandcamp">bandcamp</a>
     </div>
@@ -576,24 +582,29 @@
       <h2>live</h2>
     </div>
 
-    <div class="video-container">
-      <iframe src="https://www.youtube.com/embed/ohYOn2ZPeSw" allowfullscreen></iframe>
-    </div>
-    <p class="caption">"Fade Away" live opening for Margaret Cho.</p>
-
-    <div class="video-grid">
-      <div class="video-grid-item">
-        <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/GIR2Smk0OmE" allowfullscreen></iframe>
+    <div class="video-showcase">
+      <!-- Left Vertical Video -->
+      <div class="video-item">
+        <div class="video-container vertical">
+          <iframe src="https://www.youtube.com/embed/SGwX2GNsL08" allowfullscreen></iframe>
         </div>
-        <p class="caption">Full set for Sofar Sounds, (San Diego).</p>
+        <p class="caption">Live clip 1</p>
       </div>
 
-      <div class="video-grid-item">
+      <!-- Center Horizontal Video -->
+      <div class="video-item main-video">
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/n4sJkv_kDA0" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/ohYOn2ZPeSw" allowfullscreen></iframe>
         </div>
-        <p class="caption">"Pink Lemonade" live at Madame Siam.</p>
+        <p class="caption">"Fade Away" live opening for Margaret Cho.</p>
+      </div>
+
+      <!-- Right Vertical Video -->
+      <div class="video-item">
+        <div class="video-container vertical">
+          <iframe src="https://www.youtube.com/embed/xftZ5_TQ6Mk" allowfullscreen></iframe>
+        </div>
+        <p class="caption">Live clip 2</p>
       </div>
     </div>
   </section>
