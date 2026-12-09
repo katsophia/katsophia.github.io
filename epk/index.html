@@ -180,6 +180,7 @@
   .platform-row{
     display:flex;
     flex-wrap:wrap;
+    justify-content:space-between;
     gap:10px;
     margin-bottom:20px;
   }
@@ -348,20 +349,35 @@
     text-underline-offset:3px;
   }
 
-  .social-strip{
+.social-strip{
     display:flex;
-    gap:15px;
     flex-wrap:wrap;
-    border-top:1px dashed var(--kraft-dark);
-    padding-top:15px;
-    margin-top:10px;
+    justify-content:space-between;
+    gap:10px;
   }
 
   .social-strip a{
-    text-decoration:none;
-    border-bottom:1px solid var(--ink);
+    font-family:"Times New Roman", Times, serif;
     font-size:13px;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    border-radius:0px;
+    padding:7px 14px;
+    color:var(--ink);
+    transition:opacity 0.15s ease, transform 0.15s ease;
   }
+
+  .social-strip a:hover{
+    opacity:.9;
+    transform:translateY(-1px);
+  }
+
+  /* Pastel fills with black borders */
+  .btn-web     { background:#f5efe4; }
+  .btn-ig      { background:#f7d9e6; }
+  .btn-yt      { background:#fde2e2; }
+  .btn-discord { background:#e3e9ff; }
+  .btn-map     { background:#d9f7e4; }
 
   /* ---------- footer ---------- */
   footer{
@@ -624,6 +640,22 @@
       <iframe src="https://padlet.com/embed/6l0ha8432kh3uy01" allow="camera; microphone; geolocation"></iframe>
     </div>
   </section>
+  
+  <!-- ============ SOCIALS ============ -->
+  <section class="card">
+    <div class="tape sage" style="top:-14px; left:30px; transform:rotate(-3deg);"></div>
+    <div class="section-head">
+      <h2>socials</h2>
+    </div>
+
+    <div class="social-strip">
+      <a href="https://katsophia.com/" class="btn-web">website</a>
+      <a href="https://www.instagram.com/katsoyeehaw/" class="btn-ig">instagram</a>
+      <a href="https://www.youtube.com/channel/UCnG41XAjVgMrcFCuXh_e52g" class="btn-yt">youtube</a>      
+      <a href="https://discord.com/invite/xVYJrqqzTC" class="btn-discord">discord</a>
+      <a href="https://padlet.com/katsophiamusic/kat-sophia-fan-map-6l0ha8432kh3uy01" class="btn-map">fan map</a>
+    </div>
+  </section>
 
   <!-- ============ CONNECT / CONTACT ============ -->
   <section class="card rot-r">
@@ -652,14 +684,6 @@
         <span class="marker-label">general</span>
         <a href="mailto:contact@katsophia.com">contact@katsophia.com</a>
       </div>
-    </div>
-
-    <div class="social-strip">
-      <a href="https://katsophia.com/">website</a>
-      <a href="https://www.instagram.com/katsoyeehaw/">instagram</a>
-      <a href="https://www.youtube.com/channel/UCnG41XAjVgMrcFCuXh_e52g">youtube</a>      
-      <a href="https://discord.com/invite/xVYJrqqzTC">discord</a>
-      <a href="https://padlet.com/katsophiamusic/kat-sophia-fan-map-6l0ha8432kh3uy01">fan map</a>
     </div>
   </section>
 
